@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add ToDo Item</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #002147;
+        }
+        .container {
+            width: 40%;
+            margin: 60px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="datetime-local"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .status-row {
+            margin-bottom: 15px;
+        }
+        .btn {
+            border: none;
+            color: #fff;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 3px;
+        }
+        .btn-save { background-color: #007bff; }
+        .btn-cancel {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        .btn-wrapper {
+            text-align: center;
+            margin-top: 10px;
+        }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Add New ToDo Item</h2>
+
+    <!-- todo object is provided from controller: model.addAttribute("todo", new ToDo()); -->
+    <form th:action="@{/saveToDoItem}" th:object="${todo}" method="post">
+
+        <!-- Title -->
+        <label>Title</label>
+        <input type="text" th:field="*{taskName}" placeholder="Enter task title" required />
+
+        <!-- Description -->
+        <label>Description</label>
+        <textarea th:field="*{description}" placeholder="Enter task details"></textarea>
+
+        <!-- Date / Time -->
+        <!-- If your field is LocalDateTime createdDate -->
+        <label>Date</label>
+        <input type="datetime-local" th:field="*{createdDate}" />
+
+        <!-- Status checkbox (optional for add: default false) -->
+        <div class="status-row">
+            <label>
+                <input type="checkbox" th:field="*{status}" />
+                Mark as Completed
+            </label>
+        </div>
+
+        <div class="btn-wrapper">
+            <button type="submit" class="btn btn-save">Save</button>
+            <a th:href="@{/viewToDoList}">
+                <button type="button" class="btn btn-cancel">Cancel</button>
+            </a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
